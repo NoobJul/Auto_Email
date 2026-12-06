@@ -6,46 +6,32 @@ Projeto simples de automação de envio de e-mails em Python utilizando o servid
 
 - Monta uma mensagem em HTML.
 - Envia a mensagem por meio do SMTP do Gmail.
-- Lê remetente, destinatário e senha de variáveis de ambiente, sem armazenar credenciais no código.
+- Solicita o e-mail remetente e o destinatário durante a execução.
+- Solicita a senha de aplicativo sem exibi-la enquanto é digitada.
+- Não mantém e-mails ou senhas gravados no código.
 
 ## Tecnologias
 
 - Python 3
-- Bibliotecas padrão: `smtplib`, `email` e `os`
+- Bibliotecas padrão: `smtplib`, `email` e `getpass`
 
 Não é necessário instalar dependências externas.
-
-## Configuração
-
-Antes de executar, configure estas variáveis de ambiente no seu sistema:
-
-- `EMAIL_REMETENTE`: endereço Gmail usado para enviar.
-- `EMAIL_DESTINATARIO`: endereço que receberá a mensagem.
-- `EMAIL_SENHA`: senha de aplicativo do Gmail.
-
-Para usar o Gmail, a Conta Google precisa estar configurada para permitir o método de autenticação utilizado e pode ser necessário criar uma senha de aplicativo. Nunca coloque senhas diretamente no arquivo Python ou no GitHub.
-
-No Windows PowerShell, as variáveis podem ser definidas apenas para a sessão atual:
-
-```powershell
-$env:EMAIL_REMETENTE="seuemail@gmail.com"
-$env:EMAIL_DESTINATARIO="destino@gmail.com"
-$env:EMAIL_SENHA="sua-senha-de-aplicativo"
-python emails.py
-```
-
-Substitua os valores de exemplo pelos seus dados. Evite compartilhar capturas de tela ou registros que mostrem a senha.
 
 ## Como executar
 
 1. Instale o Python 3.
-2. Configure as três variáveis de ambiente.
-3. Abra o terminal na pasta do projeto.
-4. Execute:
+2. Abra o terminal na pasta do projeto.
+3. Execute:
 
 ```bash
 python emails.py
 ```
+
+4. Informe o e-mail Gmail que enviará a mensagem.
+5. Informe o endereço que receberá a mensagem.
+6. Digite a senha de aplicativo do Gmail. Ela não será exibida no terminal enquanto você digita.
+
+Para usar o Gmail, pode ser necessário ativar a verificação em duas etapas e criar uma senha de aplicativo na Conta Google. Não use a senha normal da sua conta.
 
 ## Estrutura
 
@@ -58,4 +44,6 @@ Auto_Email/
 
 ## Segurança
 
-Se uma senha ou token já foi enviado ao GitHub, revogue-o no serviço correspondente e gere outro. Apagar o segredo do arquivo atual não remove automaticamente versões antigas do histórico Git; a revogação é a medida imediata para invalidá-lo.
+As credenciais são solicitadas somente durante a execução e não são salvas pelo programa. Nunca coloque senhas diretamente no arquivo Python ou no GitHub.
+
+Se uma senha ou token já foi enviado ao GitHub, revogue-o no serviço correspondente. Apagar o segredo do arquivo atual não remove automaticamente versões antigas do histórico Git; a revogação é a medida imediata para invalidá-lo.
