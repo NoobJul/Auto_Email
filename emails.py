@@ -1,17 +1,12 @@
-import os
 import smtplib
 import email.message
+from getpass import getpass
 
 
 def enviar_email():
-    # As credenciais devem ficar nas variáveis de ambiente do computador.
-    remetente = os.getenv("EMAIL_REMETENTE")
-    destinatario = os.getenv("EMAIL_DESTINATARIO")
-    senha = os.getenv("EMAIL_SENHA")
-
-    if not remetente or not destinatario or not senha:
-        print("Configure EMAIL_REMETENTE, EMAIL_DESTINATARIO e EMAIL_SENHA.")
-        return
+    remetente = input("Digite o e-mail remetente: ")
+    destinatario = input("Digite o e-mail destinatário: ")
+    senha = getpass("Digite a senha de aplicativo do Gmail: ")
 
     corpo_email = """
     <p>Teste email</p>
